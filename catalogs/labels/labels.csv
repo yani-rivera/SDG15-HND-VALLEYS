@@ -1,0 +1,116 @@
+key,en,es
+months_short,Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec,Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic
+months_letter,J F M A M J J A S O N D,E F M A M J J A S O N D
+months_long,January February March April May June July August September October November December,enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre
+season_dry,dry,seca
+season_wet,rainy,lluviosa
+season_wet-dry,rainy − dry,lluviosa − seca
+months_word,months,meses
+to,to,a
+year,year,año
+veg_title_seasonal,THE GREEN PULSE OF THE VALLEY FLOOR,EL PULSO VERDE DEL FONDO DEL VALLE
+veg_title_monthly,THE GREEN YEAR OF THE VALLEY FLOOR,EL AÑO VERDE DEL FONDO DEL VALLE
+veg_title_calendar,THE GREEN CALENDAR OF THE VALLEY FLOOR,EL CALENDARIO VERDE DEL FONDO DEL VALLE
+veg_title_change,WHERE THE FLOOR CHANGED,DÓNDE CAMBIÓ EL FONDO DEL VALLE
+rain_title,WHEN THE RAIN COMES,CUANDO LLEGA LA LLUVIA
+panel_dry_ndvi,Dry-season greenness (NDVI),Verdor en la estación seca (NDVI)
+panel_wet_ndvi,Rainy-season greenness (NDVI),Verdor en la estación lluviosa (NDVI)
+panel_swing,Seasonal swing (rainy − dry NDVI),Cambio entre estaciones (NDVI lluviosa − seca)
+panel_dry_ndmi,Dry-season moisture (NDMI),Humedad en la estación seca (NDMI)
+greenness,Greenness (NDVI),Verdor (NDVI)
+moisture,Moisture (NDMI),Humedad (NDMI)
+median_floor,median on valley floor,mediana en el fondo del valle
+legend_icf_years,ICF map years,años de los mapas del ICF
+legend_source_note,see source note,ver nota de la fuente
+legend_low_cover,low clear-sky coverage,poca vista de cielo despejado
+legend_incomplete,season not finished yet,estación aún sin terminar
+events_word,Events,Eventos
+note_word,Note,Nota
+veg_foot_seasonal,Seasonal median composites ({seasons}) · sensors shown as separate series, never merged · Planetary Computer STAC · SDG15-HND-VALLEYS v{version},"Compuestos de mediana por estación ({seasons}) · cada sensor es una serie aparte, nunca se mezclan · Planetary Computer STAC · SDG15-HND-VALLEYS v{version}"
+veg_foot_monthly,Monthly median composites · hollow = low clear-sky coverage (rainy months are cloudy) · ,Compuestos de mediana mensual · hueco = poca vista de cielo despejado (los meses lluviosos son nublados) ·
+key_diamond_month,diamond = month not finished yet,rombo = mes aún sin terminar
+key_gap_month,gaps = no clear view that month,huecos en la línea = sin vista despejada ese mes
+key_empty_month,empty = no clear view that month,vacío = sin vista despejada ese mes
+key_dot_low,dot = low clear-sky coverage,punto = poca vista de cielo despejado
+cal_foot,Monthly median composites,Compuestos de mediana mensual
+cal_scale,colour scale per panel (2nd–98th percentile),escala de color por panel (percentiles 2 a 98)
+never_merged,sensors never merged,los sensores nunca se mezclan
+cal_events,Events (storms outlined; longer events as bars at the right edge):,Eventos (tormentas con borde; eventos largos como barras en el borde derecho):
+change_label,Greenness change {a} → {b} (NDVI; browner ← → greener),Cambio de verdor {a} → {b} (NDVI; más seco ← → más verde)
+change_stats,median {median} · browned {browned}% · greened {greened}%,mediana {median} · más seco {browned}% · más verde {greened}%
+change_foot,Browned / greened = share of the floor that changed by more than {thr} · empty = no clear view · maps in the run folder as GeoTIFF for QGIS · SDG15-HND-VALLEYS v{version},Más café / más verde = parte del fondo que cambió más de {thr} · vacío = sin vista despejada · los mapas están en la carpeta de la corrida como GeoTIFF para QGIS · SDG15-HND-VALLEYS v{version}
+rain_starts,rains start,inicio de lluvias
+rain_ends,rains end,fin de lluvias
+rain_calendar,Rain each month (mm) · start/end = first/last month ≥ {mm} mm,Lluvia de cada mes (mm) · inicio/fin = primer/último mes ≥ {mm} mm
+rain_moved,Has the rainy season moved?,¿Se ha movido la estación lluviosa?
+rain_vs_normal,Year's rain vs normal {a}–{b} (%),Lluvia del año frente a la normal {a}–{b} (%)
+rain_foot,{dataset} (doi:{doi}) · valley-floor mean of {pixels} pixels (0.05°) · satellite rainfall corrected with gauges; few gauges in Honduras · SDG15-HND-VALLEYS v{version},{dataset} (doi:{doi}) · promedio en el fondo del valle de {pixels} píxeles (0.05°) · lluvia satelital corregida con pluviómetros; hay pocos pluviómetros en Honduras · SDG15-HND-VALLEYS v{version}
+rain_events,Events (storms outlined on the calendar; longer events as bars at its right edge):,Eventos (tormentas con borde en el calendario; eventos largos como barras en su borde derecho):
+summary_title,GEOMORPHOLOGICAL SUMMARY,RESUMEN GEOMORFOLÓGICO
+FLOOR_AREA,Valley floor,Fondo del valle
+FLOOR_MAJOR_EXTENT,Major extent,Extensión mayor
+FLOOR_MINOR_EXTENT,Minor extent,Extensión menor
+FLOOR_ELEV_MEAN,Mean elevation,Altura media
+FLOOR_SLOPE_MEAN,Mean slope,Pendiente media
+FLOOR_ELONGATION,Length-to-width,Largo / ancho
+FLOOR_CENTERLINE_LENGTH,Length along valley,Largo a lo largo del valle
+FLOOR_MEAN_WIDTH,Mean width,Ancho medio
+FLOOR_ELONGATION_CL,Length-to-width,Largo / ancho
+FLOOR_ARM_COUNT,Arms,Brazos
+FLOOR_ENCLOSURE,Enclosed by higher ground,Rodeado por terreno más alto
+FLOOR_SURROUND_RELIEF,Surrounding relief,Relieve alrededor
+FLOOR_DROP,Edges dropping away,Bordes que descienden
+FLOOR_REGIONAL_POSITION,Height in the region,Altura en la región
+regional_higher,higher than {pct}% of the region,más alto que el {pct}% de la región
+classification,Classification,Clasificación
+type_word,Type,Tipo
+pending_review,Pending review,Pendiente de revisión
+suggested,suggested by the measures; pending review,sugerido por las medidas; pendiente de revisión
+experimental,Experimental delineation,Delimitación experimental
+lf_elongated,elongated,alargado
+lf_oval,oval,ovalado
+lf_basin_shaped,basin-shaped,en forma de cuenca
+lf_branched,branched,ramificado
+lf_coastal_plain,coastal plain,llanura costera
+lf_plateau,plateau,meseta
+lf_highland_basin,highland basin,cuenca de altura
+lf_intermontane_valley,intermontane valley,valle intermontano
+lf_partly_enclosed_valley,partly enclosed valley,valle parcialmente cerrado
+lf_open_valley_or_plain,open valley or plain,valle abierto o llanura
+lf_unclassified,unclassified,sin clasificar
+window_check,DEM window too small: check,ventana del DEM muy pequeña: revisar
+distance_km,Distance (km),Distancia (km)
+elevation_m,Elevation (m),Altura (m)
+vertical_exaggeration,Vertical exaggeration,Exageración vertical
+share_area_pct,Share of area (%),Parte del área (%)
+area_km2,Area (km²),Área (km²)
+land_by_elevation,Land by elevation,Terreno por altura
+elevation_profile,Elevation profile A–A′,Perfil de altura A–A′
+floor_morphology,valley-floor morphology,morfología del fondo del valle
+lu_title,LAND USE & LAND COVER · {year},USO Y COBERTURA DE LA TIERRA · {year}
+lu_none,No valid classified pixels,Sin píxeles clasificados válidos
+lu_foot1,Classified area: {area} km² · Valid coverage: {cov}% · ICF {year} · {res} m projected grid,Área clasificada: {area} km² · Cobertura válida: {cov}% · ICF {year} · cuadrícula proyectada de {res} m
+lu_foot2,Experimental valley floor · Percentages of valid pixels · ICF class names as published · SDG15-HND-VALLEYS v{version} · Grid north,Fondo del valle experimental · Porcentajes de píxeles válidos · nombres de clase del ICF tal como se publicaron · SDG15-HND-VALLEYS v{version} · Norte de la cuadrícula
+luc_title,HOW THE VALLEY FLOOR CHANGED · {a}–{b},CÓMO CAMBIÓ EL FONDO DEL VALLE · {a}–{b}
+luc_stable,Stable,Sin cambio
+luc_other,Other change,Otro cambio
+luc_any,Any group,Cualquier grupo
+luc_change,Change {a} → {b} (share of valley floor),Cambio {a} → {b} (parte del fondo del valle)
+luc_bars,km² per year (bars in order {years}),km² por año (barras en orden {years})
+luc_groups,Harmonized groups,Grupos armonizados
+luc_crosswalk,Harmonized groups from a draft crosswalk ({status}),Grupos armonizados de una tabla de equivalencias en borrador ({status})
+luc_mmu,minimum patch {mmu} ha,parche mínimo {mmu} ha
+luc_nommu,no minimum patch,sin parche mínimo
+luc_flags,{n} large patches flagged ({k} known),{n} parches grandes señalados ({k} conocidos)
+luc_foot2,Experimental valley floor · ICF {years} · {res} m grid · SDG15-HND-VALLEYS v{version} · Grid north,Fondo del valle experimental · ICF {years} · cuadrícula de {res} m · SDG15-HND-VALLEYS v{version} · Norte de la cuadrícula
+grid_title,SPATIAL ANALYSIS GRID,CUADRÍCULA DE ANÁLISIS ESPACIAL
+grid_hex,Retained full hexagon (≥{thr} valley coverage),Hexágono completo conservado (≥{thr} de cobertura del valle)
+grid_selected,Selected valley floor (including below-threshold cells),Fondo del valle seleccionado (incluye celdas bajo el umbral)
+grid_excluded,Assessed terrain excluded by criteria,Terreno evaluado y excluido por los criterios
+grid_nodata,NoData / insufficient DEM support,Sin datos / DEM insuficiente
+grid_unselected,Candidate component not selected,Componente candidato no seleccionado
+grid_criteria,Valley-floor criteria · {method} · {mode} components,Criterios del fondo del valle · {method} · componentes: {mode}
+grid_rule1,Slope ≤ {slope}° · Relative elevation ≤ {rel} m · Local relief ≥ {relief} m,Pendiente ≤ {slope}° · Altura relativa ≤ {rel} m · Relieve local ≥ {relief} m
+grid_rule2,Window radius {radius} m (square) · DEM support ≥ {valid} · Component ≥ {comp} km²,Radio de la ventana {radius} m (cuadrada) · DEM válido ≥ {valid} · Componente ≥ {comp} km²
+grid_cells,{n} cells · {d} m vertex-to-vertex · {uid} · {crs},{n} celdas · {d} m de vértice a vértice · {uid} · {crs}
+grid_foot,Experimental DEM-derived valley floor · Grid north · SDG15-HND-VALLEYS v{version},Fondo del valle experimental derivado del DEM · Norte de la cuadrícula · SDG15-HND-VALLEYS v{version}

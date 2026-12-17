@@ -1,0 +1,12 @@
+group_id,label_en,label_es
+FOR,Forest,Bosque
+AGR_PAS,Agriculture and pasture,Agricultura y pastos
+SHR,Shrub or secondary vegetation,Matorral o vegetación secundaria
+SAV,Savanna,Sabana
+WAT,Water,Agua
+SET,Settlements and built-up,Asentamientos y zonas construidas
+SAN,Sandy surfaces,Superficies arenosas
+BAR,Bare ground,Suelo desnudo
+WET,Wetland,Humedal
+AQU,Aquaculture and salt production,Acuicultura y salineras
+OTHER,Other or uncertain,Otro o incierto

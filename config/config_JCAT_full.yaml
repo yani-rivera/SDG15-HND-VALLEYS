@@ -1,0 +1,533 @@
+# SDG15-HND-VALLEYS — Juticalpa–Catacamas FULL RUN configuration (v0.14.4)
+# Everything in one run: DEM, Tanaka map, valley floor, profiles, metrics, type and use, ICF land use and
+# change, seasonal vegetation and rainfall. This is the configuration of the published JCAT run of
+# 17 December 2026 (output folder JCAT_20261217T144809Z).
+#   python scripts/run.py --config config/config_JCAT_full.yaml --check   # checks settings and inputs, no downloads
+#   python scripts/run.py --config config/config_JCAT_full.yaml
+# Inputs you download yourself (see README): ICF land-use maps (land_use.sources) and the admin-1 boundaries
+# (locator.boundaries). Everything else is downloaded by the run.
+project:
+  id: SDG15-HND-VALLEYS
+  version: "0.14.4"
+
+workflow:
+  catalogue_validation: false
+  dem_acquisition: true
+  terrain_preparation: true
+  valley_delineation: true
+  profiles: true
+  geomorphometry: true
+  terrain_characterization: false
+  geomorphological_classification: false
+  land_use_icf: true
+  land_use_satellite: false
+  land_use_comparison: false
+  land_use_change: true
+  geological_characterization: false
+  administrative_intersections: false
+  tanaka: true
+  comparative_analysis: false
+  publish_dem: false
+  vegetation_indicators: true
+  rainfall: true
+  valley_profile: true
+
+execution:
+  reuse_cached_data: true
+  stop_on_error: true
+  validate_dependencies: true
+  resume: true
+
+
+area_id: JCAT
+areas_catalog: catalogs/areas/areas.csv
+valley_uid: HN-VAL-JCAT-0001
+
+# Known events (v0.12.8): drawn on the vegetation and rain posters. Every event needs a source.
+events:
+  - {label: "El Niño", start: "2015", end: "2016", kind: climate, source: "NOAA CPC Oceanic Niño Index (ONI)"}
+  - {label: "Patuca III filling", start: "2019", end: "2020-11", kind: human,
+     source: "ENEE / La Prensa; Catacamas CODEM Eta report (reservoir filled with the Eta rains)"}
+  - {label: "Eta & Iota", start: "2020-11", end: "2020-11", kind: storm,
+     source: "NHC Tropical Cyclone Reports: Eta (AL292020), Iota (AL312020)"}
+  - {label: "El Niño", start: "2023", end: "2024", kind: climate, source: "NOAA CPC Oceanic Niño Index (ONI)"}
+  - {label: "Río Talgua flood", start: "2024-06", end: "2024-06", kind: storm,
+     source: "TuNota, 20 June 2024 (Talgua overflow, Catacamas)"}
+  - {label: "Sara", start: "2024-11", end: "2024-11", kind: storm, source: "NHC Tropical Cyclone Report AL192024 (Sara)"}
+  - {label: "Patuca III stopped by drought", start: "2026-05", end: "2026-05", kind: human,
+     source: "El Heraldo, 19 May 2026 (reservoir at minimum technical level)"}
+
+catalogs:
+  political_geography: catalogs/political_geography
+  valley_measures: catalogs/valley_measures
+
+dem:
+  # "copernicus" reads Copernicus GLO-30 COG tiles over HTTPS (only the window needed).
+  # "local" reads a GeoTIFF from local_path (any CRS; it is reprojected).
+  source: copernicus
+  local_path: data/raw/dem.tif
+  local_origin:             # REQUIRED when source is local: where the GeoTIFF was obtained
+    name:                   # dataset, e.g. Copernicus DEM GLO-30, SRTM GL1, ALOS AW3D30, a survey
+    url:                    # where you downloaded it (or a reference / DOI)
+    obtained:               # date, e.g. 2026-12-01 (recommended)
+    license:                # licence of the data (recommended)
+    credit:                 # credit line the licence asks for (recommended; also put it in render.credits)
+  copernicus_url_template: "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{lat}_00_{lon}_00_DEM/Copernicus_DSM_COG_10_{lat}_00_{lon}_00_DEM.tif"
+  cache_dir: data/raw
+  resolution_m: 30
+
+preprocess:
+  smooth_sigma_px: 2      # Gaussian smoothing before contouring (0 = off)
+
+contours:
+  interval_m: 150
+  extra_levels_m: [70]   # [] for a rolling floor; a few levels just above a flat floor
+  min_vertices: 4           # drop tiny contour fragments
+
+tanaka:
+  light_azimuth_deg: 315    # direction the light comes FROM (315 = northwest)
+  light_color: "#e6dcc4"
+  dark_color: "#1b2433"
+  lines_from_palette: true   # light/dark lines come from custom:crema_salvia
+  width_min: 0.1
+  width_max: 0.4
+
+shadow:
+  mode: terrace               # none | lines (drop shadow under contours) | terrace (stepped paper layers)
+  # warm ink-brown shadows read as ink on paper; keep them light on a cream poster
+  layers:
+    - { color: "#3a2c20", alpha: 0.35, distance_pt: 0.8, softness_steps: 2, width_scale: 1.2 }
+    - { color: "#3a2c20", alpha: 0.12, distance_pt: 2.5, softness_steps: 4, width_scale: 2.0 }
+
+render:
+  languages: [en, es] 
+  fill_colormap: {spec: custom:batlow_cmy, ramp_range: [0.15, 0.75], reverse: true}
+  # fill_colormap: custom:teal_crema      # teal water to cream (shadows: #0e2529)
+  # fill_colormap: custom:morado_crema    # dusk purple to cream (shadows: #1a1226)
+  # or a palette name (see: python scripts/palettes_cli.py list):
+  # fill_colormap: crameri:bamako
+  # fill_colormap: custom:pinar_amanecer
+  # fill_colormap: {spec: crameri:oleron, ramp_range: [0.55, 0.95], n: 9, reverse: false}
+  poster_check: false       # true: colour-blind / greyscale / phone views of the map in checks/
+  # Optional graph under the map (adds a band to the poster and a CSV to the run):
+  # Order is lon, lat.
+  posters:
+    spatial_grid:
+      enabled: true
+      colors:
+        selected: "#B8C9A9"
+        excluded: "#F1EBDD"
+        nodata: "#9B6C91"
+        unselected: "#D9C8AA"
+        hex_outline: "#52634A"
+    land_use:
+      enabled: true
+      north_star:
+        show: true
+        corner: top-left
+        size: 0.09
+        opacity: 0.85
+    vegetation:
+      enabled: true
+      mark_years: [2014, 2018, 2024]   # ICF map years drawn as dotted lines
+      # colors: {sentinel2: "#2F6B3A", landsat: "#B5853B"}
+    land_use_change:
+      enabled: true
+    rainfall:
+      enabled: true
+  
+  
+  
+  
+  color_scale:
+    show: true
+    label: "Elevation (m)"
+    ticks: auto          # or a list, e.g. [200, 500, 1000, 1500, 2000]
+    n_ticks: 5           # target count when auto
+    label_low: true      # always number the lowest level (valley floor)
+  valley_summary:
+    show: true
+    show_classification: true
+    columns: 3
+    measures:
+      - FLOOR_AREA
+      - FLOOR_CENTERLINE_LENGTH
+      - FLOOR_MEAN_WIDTH
+      - FLOOR_ELONGATION_CL
+      - FLOOR_ARM_COUNT
+      - FLOOR_ENCLOSURE
+      - FLOOR_ELEV_MEAN
+      - FLOOR_SLOPE_MEAN
+
+  elevation_graph:
+    show: true              # false = no graph
+    kind: profile           # profile (cross-section A-A') | histogram (land by elevation)
+    height_in: 1.8          # height of the graph band under the map
+    profile:
+      line: {from: [-85.90, 14.46], to: [-85.90, 15.04]}
+      azimuth_deg: 90       # only used with line: auto (0 = N-S, 90 = W-E)
+      samples: 600          # points along the line
+      show_on_map: true     # draw the dashed A-A' line on the map
+      colors: stretch    # map (default, same as before) | stretch
+    profiles:
+      elevation_source: unsmoothed
+      shared_elevation_scale: true
+      figure_width_in: 10
+      height_per_profile_in: 2.8
+      dpi: 300
+      grid_alpha: 0.2
+      items:
+        - id: A
+          name: Juticalpa transverse profile
+          type: transverse
+          enabled: true
+          line: {from: [-86.08, 14.4], to: [-86.36, 14.9]}
+          samples: 2000
+          show_on_map: true
+          colors: map
+        - id: B
+          name: Central transverse profile
+          type: transverse
+          enabled: true
+          line: {from: [-85.91, 14.48], to: [-86.19, 14.98]}
+          samples: 2000
+          show_on_map: true
+          colors: map
+        - id: C
+          name: Catacamas transverse profile
+          type: transverse
+          enabled: true
+          line: {from: [-85.72, 14.58], to: [-86.0, 15.08]}
+          samples: 2000
+          show_on_map: true
+          colors: map
+        - id: D
+          name: Juticalpa–Catacamas longitudinal profile
+          type: longitudinal
+          enabled: true
+          line: {from: [-86.4, 14.55], to: [-85.65, 14.95]}
+          samples: 3000
+          show_on_map: true
+          colors: map
+    histogram:
+      style: bars           # bars | lollipop
+      unit: percent         # percent | km2
+  
+  fill_alpha: 1.0
+  background: "#f3ecdd"     # warm cream paper; or auto-light: paper tinted by the palette
+                            # (auto-dark: deep shade of the palette; auto: highest contrast)
+  title_color: "#2b2620"    # warm ink; or auto: ink or light text by contrast (>= 7:1)
+  figure_width_in: 10
+  dpi: 300
+  formats: [png, svg]            # add pdf and/or svg for editing in Affinity, Illustrator, Inkscape
+  font_family: DejaVu Sans  # ships with matplotlib (TrueType, same on every OS); install it to edit text
+  editable:
+    rasterize_shadows: true # in pdf/svg, flatten only the soft shadows to an image (light files);
+                            # lines, text, legend stay vector. false = everything vector (heavy)
+  credits: >-
+    Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018,
+    provided under COPERNICUS by the European Union and ESA
+  signature:
+    text: "Yanira A Rivera · ORCID 0000-0003-3309-5256"
+    logo: assets/logo_mono.png
+    logo_tint: auto
+    logo_height_in: 0.3
+    corner: bottom-right
+
+labels:
+  show: true
+  max: 5
+  add:
+    - {name: "Catacamas", lon: -85.8941, lat: 14.8511}
+    - {name: "Santa María del Real", lon: -85.9312, lat: 14.8264}
+    - {name: "Juticalpa", lon: -86.2225, lat: 14.6644}
+    - {name: "Talgua", lon: -85.8543, lat: 14.8685}
+    - {name: "San Francisco de la Paz", lon: -86.2000, lat: 14.9000}
+
+
+
+export:
+  # The map as GIS data: contour lines, elevation bands and the styled Tanaka segments.
+  formats: [gpkg]           # gpkg (one file, all layers, UTM) | geojson (one file per layer, WGS84)
+  layers: [contours, bands, tanaka, extent, profile]  # also: profile (the A-A' line, when the profile graph is on)
+  index_every: 5            # every 5th contour is flagged index_contour = 1 (thicker in QGIS)
+  geojson_decimals: 6       # coordinate decimals in GeoJSON (6 = about 10 cm)
+
+viewer:
+  # One self-contained interactive HTML per run (no internet needed to open it).
+  make: true
+  max_px: 2000              # longest side of the map image in the viewer
+  value_px: 600             # detail of the tap-to-read elevation grid
+  contours: true            # contour lines as a switchable overlay
+  contour_tolerance_m: 15   # thin the overlay lines (smaller file)
+  roads_opacity: 0.6        # roads drawn on top of everything; slider in the viewer
+
+locator:
+  # OPTIONAL (off without this block). Context map: Honduras and its departments, the department(s) under the map filled,
+  # the map frame marked. An inset on the posters plus locator_<area>.png, and in the viewer.
+  # Needs a local boundary file, e.g. OCHA COD-AB Honduras admin level 1 (HDX).
+  show: true                # inset on the posters
+  corner: top-left          # top-left | top-right | bottom-left | bottom-right
+  size: 0.24
+  standalone: true          # also write locator_<area>.<render.formats>
+  highlight: overlap
+  label_short:
+    Santa Barbara: Santa Bárbara
+    Quimistan: Quimistán
+
+  overlap_min_share: 0.10
+  label_highlight: true
+  places: []
+  boundaries:
+    path: data/local/hnd_adm1.gpkg       # where you saved it
+    layer:                               # the admin-1 layer name, if the file has several
+    name_field: ADM1_ES
+    origin:
+      name: OCHA COD-AB Honduras, administrative level 1
+      url: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/HND/ADM1/geoBoundaries-HND-ADM1.geojson
+      obtained: 2026-12-05
+      license: CC BY-IGO 
+      credit: "Boundaries: OCHA COD-AB"
+
+
+land_use_change:
+  catalogue_dir: catalogs/land_use   # crosswalk, harmonized_classes and icf_<year>_classes CSVs
+  mmu_ha: 0.5                        # minimum patch, applied to every year alike (2014 map is 0.5 ha); null = off
+  flag_min_ha: 25                    # patches of highlighted transitions at least this big go to the flags CSV
+  highlight:                         # transitions coloured on the change map ("*" = any group)
+    - [AGR_PAS, FOR]
+    - [FOR, AGR_PAS]
+    - [AGR_PAS, SHR]
+    - [SHR, AGR_PAS]
+    - ["*", SET]
+    - ["*", WAT]
+  key_colors: ["#E7E1D3", "#2F6B3A", "#C9A227", "#8FA876", "#B5853B", "#C4473A", "#3A78B5", "#8A8178"]
+  # group_colors: {FOR: "#2F6B3A", AGR_PAS: "#E8D96A"}   # optional overrides
+  known_changes:
+    - id: patuca_iii
+      name: Patuca III reservoir
+      cause: reservoir
+      transition: ["*", WAT]
+      date: "filling 2019–2020; full with the Eta rains (Nov 2020); first generation tests Dec 2020"
+      source: "ENEE / La Prensa (21 Dec 2020); Catacamas CODEM Eta report"
+      lon: -85.966
+      lat: 14.4427
+      radius_km: 25
+      min_ha: 10
+
+valley_profile:
+  use_year: 2024
+  catalogue_dir: catalogs/land_use
+  use_types:
+    RANCHING:   {uses: [PASTURE], min_pct: 40}
+    CROPPING:   {uses: [ANNUAL_CROPS, RICE, SUGARCANE], min_pct: 40}
+    PLANTATION: {uses: [PALM, FRUIT_BANANA], min_pct: 30}
+    COFFEE:     {uses: [COFFEE], min_pct: 30}
+    URBAN:      {uses: [SETTLEMENT], min_pct: 25}
+    FORESTED:   {uses: [FOREST], min_pct: 50}
+  fallback_types:
+    MIXED_FARMING: {uses: [PASTURE, ANNUAL_CROPS, RICE, SUGARCANE, PALM, FRUIT_BANANA, COFFEE], min_pct: 50}
+  secondary_from: [RANCHING, CROPPING, PLANTATION, COFFEE, URBAN]
+  secondary_min_pct: 15
+
+rainfall:
+  years: [1981, 2026]           # months not yet published are skipped and listed
+  baseline: [1991, 2020]
+  onset_mm: 100
+  cache_dir: data/raw/rainfall
+
+
+
+roads:
+  # Roads in the viewer, from OpenStreetMap (embedded lines, not online tiles).
+  show: true
+  source: osm               # osm (Overpass API, cached) | local (a GeoJSON of lines)
+  classes: [motorway, trunk, primary, secondary, tertiary]   # add residential for streets
+  overpass_url: https://overpass-api.de/api/interpreter
+  cache_dir: data/raw/roads
+  local_path: data/local/roads.geojson
+
+report:
+  # A human-readable PDF per run: settings, data, credits, licences, how to cite.
+  make: true
+  map_license: CC BY 4.0    # licence stated for the maps and data of each run
+  author:                     # empty: from CITATION.cff
+
+
+palettes:
+  library: catalogs/palettes/palettes_custom.yaml   # your saved palettes
+  # checks: {min_line_contrast: 15, min_lightness_span: 30}   # optional thresholds
+
+output:
+  dir: output
+  run_log: output/run_log.csv
+
+valley_bottom:
+  method: experimental_local_relief
+  selection:
+    mode: seeded # all | seeded
+    max_snap_distance_m: 750
+    seeds:
+      # Experimental point on the broad floor; verify against actual DEM.
+      - {lon: -86.02, lat: 14.72}
+  thresholds:
+    radius_m: 750
+    min_valid_fraction: 0.95
+    max_slope_deg: 5
+    max_relative_elevation_m: 25
+    min_local_relief_m: 10
+    min_component_m2: 100000
+  hexagons:
+    enabled: true
+    diameter_m: 250
+    min_coverage_fraction: 0.5
+  heterogeneity: # top-level workflow switch takes precedence
+    enabled: false
+    local_radius_cells: 3
+    elevated_m: 25
+    steep_deg: 5
+    depression_m: 5
+    rugged_relief_m: 30
+    min_valid_fraction: 0.95
+    flag_fraction: 0.2
+    class_thresholds:
+      slope_deg: [2, 5, 15]
+      position_m: [-5, -2, 5]
+      relief_m: [10, 30]
+      hole_pct: [20, 80]
+    hole_min_area_m2: [0, 900, 2500, 10000, 50000]
+    simplify_m: [0, 30, 60, 90]
+  visualization:
+    color_by: slope_class
+    class_palettes:
+      slope_class:
+        flat: '#F2E5FF'
+        gentle: '#C4A7E7'
+        moderate: '#8961B5'
+        steep: '#54278F'
+        unknown: '#A5A5A5'
+      position_class:
+        depression: '#75B4C9'
+        lower: '#D8A34E'
+        intermediate: '#BC7161'
+        elevated: '#86566D'
+        unknown: '#A5A5A5'
+      ruggedness_class:
+        smooth: '#E9DCA6'
+        moderate: '#D8A34E'
+        high: '#BC7161'
+        unknown: '#A5A5A5'
+      delineation_class:
+        selected: '#E9DCA6'
+        mixed: '#D8A34E'
+        excluded: '#BC7161'
+        unknown: '#A5A5A5'
+      quality_class:
+        valid: '#699B7B'
+        uncertain: '#D8A34E'
+        missing: '#A5A5A5'
+    show: false
+    style: hexagons # dots | hexagons | polygon
+    color: "#F5E6B8"
+    alpha: 0.75
+    legend_location: lower right
+    legend_anchor: [0.98, 0.13]
+    dot_size: 2
+    zorder: 4
+    outline_width: 0.5
+  export:
+    raster: true
+    polygon: true
+    hexagons: true          # run_series reuses valley_hexagons from the GeoPackage
+
+geomorphometry:
+  edge_buffer_m: 750
+  measures:
+    - FLOOR_AREA
+    - FLOOR_PERIMETER
+    - FLOOR_MAJOR_EXTENT
+    - FLOOR_MINOR_EXTENT
+    - FLOOR_EFFECTIVE_WIDTH
+    - FLOOR_ELEV_MIN
+    - FLOOR_ELEV_MAX
+    - FLOOR_ELEV_MEAN
+    - FLOOR_ELEV_SD
+    - FLOOR_SLOPE_MEAN
+    - FLOOR_SLOPE_MEDIAN
+    - FLOOR_ELONGATION
+    - FLOOR_COMPACTNESS
+    - FLOOR_ORIENTATION
+    - FLOOR_TRI
+    - FLOOR_EXTERIOR_PERIMETER
+    - FLOOR_INTERIOR_PERIMETER
+    - FLOOR_HOLE_COUNT
+    - FLOOR_HOLE_AREA
+    - FLOOR_PART_COUNT
+    - FLOOR_EXTERIOR_COMPACTNESS
+    - FLOOR_HOLE_FRACTION
+    - FLOOR_CENTERLINE_LENGTH      # type of valley (v0.9.0–v0.11.0)
+    - FLOOR_MEAN_WIDTH
+    - FLOOR_ELONGATION_CL
+    - FLOOR_ARM_COUNT
+    - FLOOR_ENCLOSURE
+    - FLOOR_SURROUND_RELIEF
+    - FLOOR_RING_VALID_FRACTION
+    - FLOOR_DROP
+    - FLOOR_REGIONAL_POSITION
+    - FLOOR_REGIONAL_VALID_FRACTION
+  shape:
+    min_branch_m: 3000
+    elongated_min: 3
+    oval_min: 1.5
+    branched_min_arms: 3
+    ring_m: 5000
+    rise_m: 200
+    regional_m: 25000
+    ring_min_valid: 0.7
+    landform_types:                # first rule that matches wins
+      - {type: coastal plain,          elev_mean_max: 50, enclosure_max: 0.3}
+      - {type: plateau,                drop_min: 0.15, regional_min: 0.6}
+      - {type: highland basin,         enclosure_min: 0.6, regional_min: 0.6}
+      - {type: intermontane valley,    enclosure_min: 0.6}
+      - {type: partly enclosed valley, enclosure_min: 0.3}
+      - {type: open valley or plain}
+
+land_use:
+  resolution_m: 10
+  sources:
+    2014: data/forestal/Class_Rapideye_HN_05ha/class_rapideye_hn_05ha.img
+    2018: data/forestal/MapaForestal_2018/mapa_forestal_2018.tif
+    2024: data/forestal/MapaForestal_2024/MapaForestal_2024.tif
+  # ICF's maps are not redistributed with this project: download them from ICF and save them at the paths above.
+  origins:
+    2014: {url: "https://geoportal.icf.gob.hn/", obtained: "", credit: "ICF, Honduras"}
+    2018: {url: "https://sigmof.icf.gob.hn/reportes/cobertura-forestal/", obtained: "", credit: "ICF, Honduras"}
+    2024: {url: "https://sigmof.icf.gob.hn/reportes/cobertura-forestal/", obtained: "", credit: "ICF, Honduras"}
+
+vegetation:
+  series: [sentinel2, landsat]   # parallel series, never merged into one line
+  years: [2014, 2026]            # whole seasonal series; Sentinel-2 starts 2017
+  # The published run reused composites made for an earlier floor on this machine (v0.12.9), so it downloaded
+  # nothing. Without that earlier run, leave the line off: the composites are downloaded (or take them from
+  # the Sentinel-2 and Landsat composites records on Zenodo and put them in data/raw/vegetation/JCAT/).
+  # composites_from: output/<earlier run>/terrain/tanaka_JCAT.gpkg
+  seasons:
+    dry: {months: [2, 3, 4]}     # verano
+    wet: {months: [9, 10, 11]}   # late rainy season
+  max_cloud: 40                  # scene-level cloud cover limit (%)
+  max_items: 25                  # least cloudy scenes kept per season
+  buffer_m: 300                  # composites cover the floor plus this margin
+  block_px: 512                  # processing block size (memory)
+  min_valid_fraction: 0.6        # below this share of clear floor pixels, the year is marked low coverage
+  workers: 4
+  incomplete_seasons: flag
+  source_notes:
+    - sensor: landsat
+      year: 2026
+      season: wet
+      note: "USGS: Landsat 8/9 Level-2 products for data after 11 Oct 2026 delayed; season may have fewer scenes; rerun later."
+      source: "https://www.usgs.gov/centers/eros/2026-10-19-landsat-8-9-level-2-level-3-and-us-ard-product-delay"
+  cache_dir: data/raw/vegetation
+  # stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  # sensors:                     # optional overrides of sensor facts, e.g.
+  #   sentinel2: {clear_scl: [4, 5, 6]}

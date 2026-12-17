@@ -1,0 +1,12 @@
+valley_uid,area_id,valley_name,country_iso2,inventory_status,boundary_status,reference_id
+HN-VAL-000001,CAT,Catacamas,HN,candidate,pending,R12
+HN-VAL-000002,JAM,Jamastrán,HN,candidate,pending,R12
+HN-VAL-000003,QUI,Quimistán,HN,candidate,pending,R12
+HN-VAL-000004,VSU,Sula,HN,candidate,pending,R12
+HN-VAL-000005,AGN,Aguán,HN,candidate,pending,R12
+HN-VAL-000006,,Comayagua,HN,candidate,pending,R12
+HN-VAL-000007,,Juticalpa,HN,candidate,pending,R12
+HN-VAL-000008,,Guayape,HN,candidate,pending,R12
+HN-VAL-000009,,Leán,HN,candidate,pending,R12
+HN-VAL-000010,,Zamorano,HN,candidate,pending,R12
+HN-VAL-JCAT-0001,JCAT,Juticalpa–Catacamas,HN,candidate,pending,R12

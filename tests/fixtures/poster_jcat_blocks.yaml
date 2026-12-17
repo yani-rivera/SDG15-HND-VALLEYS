@@ -1,0 +1,129 @@
+tanaka:
+  light_azimuth_deg: 315
+  light_color: '#f4f1e8'
+  dark_color: '#1b2433'
+  width_min: 0.15
+  width_max: 0.6
+render:
+  fill_colormap:
+  - '#3d6b55'
+  - '#5f7d3c'
+  - '#8a8a35'
+  - '#b88e35'
+  - '#e2a06a'
+  poster_check: false
+  color_scale:
+    show: true
+    label: Elevation (m)
+    ticks: auto
+    n_ticks: 5
+    label_low: true
+  valley_summary:
+    show: true
+    show_classification: true
+    columns: 3
+    measures:
+    - FLOOR_AREA
+    - FLOOR_CENTERLINE_LENGTH
+    - FLOOR_MEAN_WIDTH
+    - FLOOR_ELONGATION_CL
+    - FLOOR_ARM_COUNT
+    - FLOOR_ENCLOSURE
+    - FLOOR_ELEV_MEAN
+    - FLOOR_SLOPE_MEAN
+  elevation_graph:
+    show: true
+    kind: profile
+    height_in: 1.8
+    profile:
+      line:
+        from:
+        - -85.9
+        - 14.46
+        to:
+        - -85.9
+        - 15.04
+      azimuth_deg: 90
+      samples: 600
+      show_on_map: true
+      colors: stretch
+    profiles:
+      elevation_source: unsmoothed
+      shared_elevation_scale: true
+      figure_width_in: 10
+      height_per_profile_in: 2.8
+      dpi: 300
+      grid_alpha: 0.2
+      items:
+      - id: A
+        name: Juticalpa transverse profile
+        type: transverse
+        enabled: true
+        line:
+          from:
+          - -86.08
+          - 14.4
+          to:
+          - -86.36
+          - 14.9
+        samples: 2000
+        show_on_map: true
+        colors: map
+      - id: B
+        name: Central transverse profile
+        type: transverse
+        enabled: true
+        line:
+          from:
+          - -85.91
+          - 14.48
+          to:
+          - -86.19
+          - 14.98
+        samples: 2000
+        show_on_map: true
+        colors: map
+      - id: C
+        name: Catacamas transverse profile
+        type: transverse
+        enabled: true
+        line:
+          from:
+          - -85.72
+          - 14.58
+          to:
+          - -86.0
+          - 15.08
+        samples: 2000
+        show_on_map: true
+        colors: map
+      - id: D
+        name: Juticalpa–Catacamas longitudinal profile
+        type: longitudinal
+        enabled: true
+        line:
+          from:
+          - -86.4
+          - 14.55
+          to:
+          - -85.65
+          - 14.95
+        samples: 3000
+        show_on_map: true
+        colors: map
+    histogram:
+      style: bars
+      unit: percent
+  fill_alpha: 1.0
+  background: '#f3ecdd'
+  title_color: '#2b2620'
+  figure_width_in: 10
+  dpi: 300
+  formats:
+  - png
+  - svg
+  font_family: DejaVu Sans
+  editable:
+    rasterize_shadows: true
+  credits: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space
+    GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA

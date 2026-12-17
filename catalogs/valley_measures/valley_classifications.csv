@@ -1,0 +1,52 @@
+dimension_code,class_code,definition,reference_ids,definition_origin,threshold_status
+GEN,TECTONIC,Crustal deformation,R05;R06,project_operational_definition,pending_calibration
+GEN,FLUVIAL,River erosion,R05;R06,project_operational_definition,pending_calibration
+GEN,GLACIAL,Ice erosion,R05;R06,project_operational_definition,pending_calibration
+GEN,KARSTIC,Dissolution,R05;R06,project_operational_definition,pending_calibration
+GEN,VOLCANIC,Volcanic processes,R05;R06,project_operational_definition,pending_calibration
+GEN,COMPOSITE,Multiple formative processes,R05;R06,project_operational_definition,pending_calibration
+GEN,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+GEN,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+CXS,V_SHAPED,Converging sides and narrow bottom,R06;R07;R11,project_operational_definition,pending_calibration
+CXS,U_SHAPED,Rounded trough with steep sides,R06;R07;R11,project_operational_definition,pending_calibration
+CXS,FLAT_BOTTOMED,Broad low-gradient floor,R06;R07;R11,project_operational_definition,pending_calibration
+CXS,COMPOUND,Multiple distinct cross-sectional forms,R06;R07;R11,project_operational_definition,pending_calibration
+CXS,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+CXS,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+PLN,ELONGATED,Length dominates width,R07;R10,project_operational_definition,pending_calibration
+PLN,BROAD,Width substantial relative to length,R07;R10,project_operational_definition,pending_calibration
+PLN,CURVILINEAR,Curved axis,R07;R10,project_operational_definition,pending_calibration
+PLN,IRREGULAR,Complex outline,R07;R10,project_operational_definition,pending_calibration
+PLN,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+PLN,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+SYM,SYMMETRIC,Comparable opposing relief and slopes,R06,project_operational_definition,pending_calibration
+SYM,ASYMMETRIC,Contrasting opposing relief or slopes,R06,project_operational_definition,pending_calibration
+SYM,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+SYM,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+ENC,OPEN,Limited barriers,R10,project_operational_definition,pending_calibration
+ENC,PARTIALLY_ENCLOSED,Barriers with substantial openings,R10,project_operational_definition,pending_calibration
+ENC,ENCLOSED,Predominantly bounded by higher terrain,R10,project_operational_definition,pending_calibration
+ENC,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+ENC,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+DRN,EXORHEIC,Drainage ultimately reaches ocean,R09,project_operational_definition,pending_calibration
+DRN,ENDORHEIC,Drainage terminates inland,R09,project_operational_definition,pending_calibration
+DRN,POORLY_INTEGRATED,Disconnected or weakly connected drainage,R09,project_operational_definition,pending_calibration
+DRN,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+DRN,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+STR,FAULT_CONTROLLED,Faults influence geometry,R06,project_operational_definition,pending_calibration
+STR,FOLD_CONTROLLED,Folds influence geometry,R06,project_operational_definition,pending_calibration
+STR,LITHOLOGICALLY_CONTROLLED,Rock properties influence geometry,R06,project_operational_definition,pending_calibration
+STR,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+STR,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+PRC,EROSIONAL,Net removal dominates,R08,project_operational_definition,pending_calibration
+PRC,DEPOSITIONAL,Net accumulation dominates,R08,project_operational_definition,pending_calibration
+PRC,MIXED,Both processes significant,R08,project_operational_definition,pending_calibration
+PRC,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+PRC,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable
+LNG,UNIFORM,Approximately constant gradient,R10,project_operational_definition,pending_calibration
+LNG,CONCAVE,Gradient generally decreases downstream,R10,project_operational_definition,pending_calibration
+LNG,CONVEX,Gradient generally increases downstream,R10,project_operational_definition,pending_calibration
+LNG,STEPPED,Distinct gradient breaks,R10,project_operational_definition,pending_calibration
+LNG,COMPOUND,Multiple profile forms,R10,project_operational_definition,pending_calibration
+LNG,UNKNOWN,Assessed but evidence insufficient,R12,project_status_code,not_applicable
+LNG,NOT_ASSESSED,Assessment not yet performed,R12,project_status_code,not_applicable

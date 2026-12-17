@@ -1,0 +1,46 @@
+# Harmonized land-cover comparison (v0.8.0) — merge into your valley config (e.g. config/config_CAT.yaml).
+# Needs the ICF years under land_use.sources (at least two) and one shared land_use.resolution_m.
+
+workflow:
+  valley_delineation: true
+  land_use_icf: true
+  land_use_change: true
+
+# v0.12.17: every ICF year must say where it came from (the run stops otherwise). Fill in what you know;
+# url and obtained are required, the rest recommended. These lines go into data_sources.csv, DATA_SOURCES.md
+# and the run report.
+land_use:
+  origins:
+    2014:
+      url: "<where you downloaded it, or who gave it to you>"
+      obtained: "<date, e.g. 2026-11-20>"
+      license: "<the ICF terms, if stated>"
+      credit: "ICF, Honduras"
+      citation: "ICF. Mapa forestal y de cobertura de la tierra de Honduras 2014 (RapidEye, 0.5 ha)."
+    2018:
+      url: "<...>"
+      obtained: "<...>"
+      credit: "ICF, Honduras"
+    2024:
+      url: "<...>"
+      obtained: "<...>"
+      credit: "ICF, Honduras"
+
+land_use_change:
+  catalogue_dir: catalogs/land_use   # crosswalk, harmonized_classes and icf_<year>_classes CSVs
+  mmu_ha: 0.5                        # minimum patch, applied to every year alike (2014 map is 0.5 ha); null = off
+  flag_min_ha: 25                    # patches of highlighted transitions at least this big go to the flags CSV
+  highlight:                         # transitions coloured on the change map ("*" = any group)
+    - [AGR_PAS, FOR]
+    - [FOR, AGR_PAS]
+    - [AGR_PAS, SHR]
+    - [SHR, AGR_PAS]
+    - ["*", SET]
+    - ["*", WAT]
+  key_colors: ["#E7E1D3", "#2F6B3A", "#C9A227", "#8FA876", "#B5853B", "#C4473A", "#3A78B5", "#8A8178"]
+  # group_colors: {FOR: "#2F6B3A", AGR_PAS: "#E8D96A"}   # optional overrides
+
+render:
+  posters:
+    land_use_change:
+      enabled: true

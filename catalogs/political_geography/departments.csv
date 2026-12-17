@@ -1,0 +1,19 @@
+country_iso2,department_iso,department_ine,department_name,reference_ids
+HN,HN-AT,01,Atlántida,R03;R04
+HN,HN-CL,02,Colón,R03;R04
+HN,HN-CM,03,Comayagua,R03;R04
+HN,HN-CP,04,Copán,R03;R04
+HN,HN-CR,05,Cortés,R03;R04
+HN,HN-CH,06,Choluteca,R03;R04
+HN,HN-EP,07,El Paraíso,R03;R04
+HN,HN-FM,08,Francisco Morazán,R03;R04
+HN,HN-GD,09,Gracias a Dios,R03;R04
+HN,HN-IN,10,Intibucá,R03;R04
+HN,HN-IB,11,Islas de la Bahía,R03;R04
+HN,HN-LP,12,La Paz,R03;R04
+HN,HN-LE,13,Lempira,R03;R04
+HN,HN-OC,14,Ocotepeque,R03;R04
+HN,HN-OL,15,Olancho,R03;R04
+HN,HN-SB,16,Santa Bárbara,R03;R04
+HN,HN-VA,17,Valle,R03;R04
+HN,HN-YO,18,Yoro,R03;R04

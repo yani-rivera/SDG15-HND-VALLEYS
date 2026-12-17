@@ -1,0 +1,26 @@
+# Zenodo record 2: the analysis, Juticalpa–Catacamas (SDG15-HND-VALLEYS v0.14.4)
+#   python scripts/pack_release.py --config config/release_pack_JCAT_analysis.yaml --dry-run
+# The full run of 17 December 2026 (terrain, valley, ICF land use and change, seasonal vegetation, rain, records,
+# posters in en/ and es/), the CHIRPS input and the methodology. Add the monthly series runs here once they are rebuilt
+# (python scripts/pack_release.py --list-runs shows them as "monthly sentinel2 …", "monthly landsat …").
+
+release:
+  name: SDG15-HND-VALLEYS_JCAT_analysis_v1
+  out_dir: release/JCAT_analysis_v1
+  limit_mb: 50
+  sources:
+    - {path: output/JCAT_20261217T144809Z, as: full_run}   # the run made with config/config_JCAT_full.yaml
+    - {path: data/raw/rainfall/JCAT, as: chirps_input}     # CHIRPS clips as used, 1981-01 to 2026-11
+    - {path: docs/SDG15-HND-VALLEYS_methodology_en.pdf, as: methodology}
+    - {path: docs/release_notes/README_JCAT_analysis.md, as: readme}
+  include: ["*"]
+  # the Tanaka map SVGs (368 MB each) are editing copies: left out, the PNGs carry the map
+  # rasters derived from ICF's maps are left out (no explicit redistribution licence found); every statistic
+  # stays in the CSVs, and docs/release_notes/README_JCAT_analysis.md says where to download ICF's maps
+  exclude: ["*.gpkg-journal", ".DS_Store", "*.aux.xml", "*.tmp", "tanaka_*_terrain.svg",
+            "land_use_20??.tif", "land_use_groups_20??.tif", "land_use_key_change_*.tif"]
+  oversize: alone                            # the GeoPackage (504 MB) gets a zip of its own
+  max_alone_mb: 2000
+  group_by_source: true
+  max_files: 100
+  max_record_gb: 50

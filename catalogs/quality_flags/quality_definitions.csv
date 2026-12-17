@@ -1,0 +1,4 @@
+class_id,dimension,code,label,status
+quality_class:valid,quality_class,valid,Valid support,experimental
+quality_class:uncertain,quality_class,uncertain,Uncertain support,experimental
+quality_class:missing,quality_class,missing,Missing DEM,experimental

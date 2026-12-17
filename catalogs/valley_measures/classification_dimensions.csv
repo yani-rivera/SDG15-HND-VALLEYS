@@ -1,0 +1,10 @@
+dimension_code,name,definition,evidence_required,reference_ids,cardinality
+GEN,Genesis,Geological origin,geology and literature,R05;R06,multiple_allowed
+CXS,Cross section,Transverse shape,multiple DEM profiles,R06;R07;R11,one_primary
+PLN,Planform,Horizontal geometry,delineated polygon and axis,R07;R10,multiple_allowed
+SYM,Symmetry,Opposing side similarity,paired transverse profiles,R06,one_primary
+ENC,Enclosure,Surrounding topographic barriers,DEM and defined perimeter,R10,one_primary
+DRN,Drainage,Drainage outlet regime,hydrography and catchment tracing,R09,multiple_allowed
+STR,Structure,Geological controls,geological and structural maps,R06,multiple_allowed
+PRC,Process,Dominant geomorphic process,sediment and process evidence,R08,one_primary
+LNG,Longitudinal morphology,Along-axis elevation shape,longitudinal DEM profile,R10,one_primary

@@ -1,0 +1,77 @@
+# Valley profile (v0.9.0) — the first two items of each valley's inventory record:
+#   1) type of valley (shape, from the DEM)   2) use (from the 2024 ICF land cover)
+# Merge into your valley config (e.g. config/config_CAT.yaml).
+
+workflow:
+  geomorphometry: true
+  land_use_icf: true
+  valley_delineation: true
+  valley_profile: true
+
+geomorphometry:
+  measures:                      # keep your existing list and add these four
+    - FLOOR_CENTERLINE_LENGTH
+    - FLOOR_MEAN_WIDTH
+    - FLOOR_ELONGATION_CL
+    - FLOOR_ARM_COUNT
+    - FLOOR_ENCLOSURE            # v0.10.0: setting (between mountains or open)
+    - FLOOR_SURROUND_RELIEF
+    - FLOOR_RING_VALID_FRACTION
+    - FLOOR_DROP                 # v0.11.0: edges dropping away (plateaus)
+    - FLOOR_REGIONAL_POSITION    # v0.11.0: how high the floor sits in its region
+    - FLOOR_REGIONAL_VALID_FRACTION
+    - FLOOR_ELEV_MEAN            # needed for the coastal-plain rule
+  shape:
+    min_branch_m: 3000           # arms shorter than this are not counted
+    elongated_min: 3             # centreline length / mean width
+    oval_min: 1.5                # below this: basin
+    branched_min_arms: 3
+    ring_m: 5000                 # ring around the floor examined for higher ground
+    rise_m: 200                  # a ring cell counts as "higher ground" this far above the floor median
+    regional_m: 25000            # wider ring for "how high in the region"
+    ring_min_valid: 0.7          # below this the DEM window is too small; type marked "(DEM window too small: check)"
+    landform_types:              # first rule that matches wins; keys: enclosure, drop, regional, relief, elev_mean, elongation, area
+      - {type: coastal plain,          elev_mean_max: 50, enclosure_max: 0.3}
+      - {type: plateau,                drop_min: 0.15, regional_min: 0.6}
+      - {type: highland basin,         enclosure_min: 0.6, regional_min: 0.6}
+      - {type: intermontane valley,    enclosure_min: 0.6}
+      - {type: partly enclosed valley, enclosure_min: 0.3}
+      - {type: open valley or plain}   # everything else
+
+valley_profile:
+  use_year: 2024                 # only year whose ICF map separates pasture from crops
+  catalogue_dir: catalogs/land_use
+  use_types:                     # main use = qualifying type with the highest share
+    RANCHING:   {uses: [PASTURE], min_pct: 40}
+    CROPPING:   {uses: [ANNUAL_CROPS, RICE, SUGARCANE], min_pct: 40}
+    PLANTATION: {uses: [PALM, FRUIT_BANANA], min_pct: 30}
+    COFFEE:     {uses: [COFFEE], min_pct: 30}
+    URBAN:      {uses: [SETTLEMENT], min_pct: 25}
+    FORESTED:   {uses: [FOREST], min_pct: 50}
+  fallback_types:                # used only when no type above qualifies
+    MIXED_FARMING: {uses: [PASTURE, ANNUAL_CROPS, RICE, SUGARCANE, PALM, FRUIT_BANANA, COFFEE], min_pct: 50}
+  secondary_from: [RANCHING, CROPPING, PLANTATION, COFFEE, URBAN]
+  secondary_min_pct: 15
+
+land_use_change:                 # add to your existing land_use_change block
+  known_changes:
+    - id: patuca_iii
+      name: Patuca III reservoir
+      cause: reservoir
+      transition: ["*", WAT]
+      date: "filled 2019–2020"
+      source: "ENEE / La Prensa (reservoir almost full late 2019; commercial operation 2020)"
+      lon: -85.966               # dam, Global Energy Monitor
+      lat: 14.4427
+      radius_km: 25              # water patches touching this circle...
+      min_ha: 10                 # ...and at least this big are the reservoir
+
+render:
+  valley_summary:
+    measures:                    # optional: show the new shape on the Tanaka poster band
+      - FLOOR_AREA
+      - FLOOR_CENTERLINE_LENGTH
+      - FLOOR_MEAN_WIDTH
+      - FLOOR_ELONGATION_CL
+      - FLOOR_ARM_COUNT
+      - FLOOR_ENCLOSURE

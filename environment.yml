@@ -1,0 +1,41 @@
+name: sdg15-hnd-valleys
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+
+  # Scientific computing
+  - numpy>=1.26
+  - scipy>=1.11
+  - scikit-image>=0.22
+  - pandas>=2.2
+
+  # Geospatial analysis
+  - rasterio>=1.3
+  - shapely>=2.0
+  - pyogrio>=0.7
+  - geopandas>=1.0
+  - pyproj>=3.6
+
+  # Cartography and visualization
+  - matplotlib>=3.8
+  - contourpy>=1.2
+  - pillow>=10.0
+
+  # Configuration and acquisition
+  - pyyaml>=6.0
+  - requests>=2.31
+  - pystac-client>=0.7
+  - planetary-computer>=1.0
+
+  # Palettes
+  - cmcrameri>=2.0
+  - cmocean>=4.0
+  - colorcet>=3.0
+  - palettable>=3.3
+  - colorspacious>=1.1
+
+  # Testing
+  - pytest>=8.0

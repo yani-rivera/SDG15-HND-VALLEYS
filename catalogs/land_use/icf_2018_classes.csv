@@ -1,0 +1,38 @@
+code,label_es,red,green,blue,source_pixel_count,source_area_unverified
+1,Bosque Latifoliado Húmedo,0,99,0,279515248,2795152.48
+2,Bosque Latifoliado Deciduo,140,160,56,116183774,1161837.74
+3,Bosque Mixto,77,81,0,23937304,239373.04
+4,Bosque Latifoliado Húmedo Inunda,53,121,83,6697033,66970.33
+5,Bosque de Conífera Denso,67,125,18,112603567,1126035.67
+6,Bosque de Conífera Ralo,109,205,61,60855218,608552.18
+7,Bosque de Mangle Alto,159,31,238,3667501,36675.01
+8,Bosque de Mangle Bajo,238,130,238,1360426,13604.26
+9,Tique (Acoelorraphe wright),210,69,136,4982591,49825.91
+10,Pino Plagado,163,42,42,21739951,217399.51
+11,Arboles Dispersos,0,100,0,7462121,74621.21
+12,Cafetales,197,128,0,41401048,414010.48
+13,Frutales,135,117,173,589620,5896.2
+14,Vegetación Secundaria Húmeda,255,166,0,24118653,241186.53
+15,Vegetación Secundaria Decidua,204,204,204,40408373,404083.73
+16,Sabanas,244,244,219,29370942,293709.42
+17,Palma Africana,51,97,95,20258888,202588.88
+18,Otras especies de Palma,160,82,45,40874,408.74
+19,Musácea,0,66,0,671114,6711.14
+20,Caña de Azucar,133,31,79,3955083,39550.83
+21,Piña,255,104,0,369698,3696.98
+22,Arrozales,232,133,115,48102,481.02
+23,Agricultura Tecnificada,255,192,204,8075514,80755.14
+24,Pastos/Cultivos,246,244,90,268227748,2682277.48
+25,Zona Urbana Continua,230,82,21,7225313,72253.13
+26,Zona Urbana Discontiua,245,10,10,2280889,22808.89
+27,Zonas Industriales y Comerciales,165,0,0,141579,1415.79
+28,Arenal de Playa,255,255,255,279968,2799.68
+29,Suelo Desnudo Continental,127,127,127,3976696,39766.96
+30,Área Húmeda Continental,0,255,255,11385316,113853.16
+31,Área Húmeda Costero,65,131,190,1888265,18882.65
+32,Lagos y Lagunas Naturales de Agu,0,158,224,6403455,64034.55
+33,Cuerpos de Agua Artificial,15,187,238,1022231,10222.31
+34,Ríos y Otras Superficies de Agua,0,0,255,5916651,59166.51
+35,Mares y Oceanos,56,105,199,211976,2119.76
+36,Lagos y Lagunas Salitres,88,142,152,8115893,81158.93
+37,Camaroneras/salineras,0,0,111,2089503,20895.03

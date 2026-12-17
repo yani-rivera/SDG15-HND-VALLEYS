@@ -1,0 +1,18 @@
+# Zenodo record 1b: Landsat 8–9 composites, Juticalpa–Catacamas (SDG15-HND-VALLEYS v0.14.4)
+#   python scripts/pack_release.py --config config/release_pack_JCAT_landsat.yaml --dry-run
+# Monthly: 2014–2016 and 2023–2026 (the years made); seasonal: 2014–2026. Floors as in the Sentinel-2 config.
+
+release:
+  name: SDG15-HND-VALLEYS_JCAT_landsat_composites_v1
+  out_dir: release/JCAT_landsat_composites_v1
+  limit_mb: 50
+  sources:
+    - composites: {area: JCAT, sensor: landsat, kind: month, years: [2014, 2026], floor: 6266325c}
+      as: landsat_monthly
+    - composites: {area: JCAT, sensor: landsat, kind: season, years: [2014, 2026], floor: 078457f3}
+      as: landsat_seasonal
+  include: ["*"]
+  exclude: [".DS_Store", "*.aux.xml"]
+  group_by_source: true
+  max_files: 100
+  max_record_gb: 50

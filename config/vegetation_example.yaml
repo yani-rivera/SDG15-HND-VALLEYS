@@ -1,0 +1,66 @@
+# Yearly vegetation indicators (v0.10.0) — merge into your valley config.
+# Imagery is read from Microsoft Planetary Computer (STAC, no account). Only the valley
+# window is read. Composites are cached in cache_dir with the exact scene IDs used.
+
+workflow:
+  valley_delineation: true
+  vegetation_indicators: true
+
+vegetation:
+  series: [sentinel2, landsat]   # parallel series, never merged into one line
+  years: [2014, 2026]            # [first, last] = every year in between; 3+ values = exactly those years,
+                                 # e.g. [2019, 2020, 2026] (v0.12.12). Sentinel-2 starts 2017; earlier years are skipped for it
+  seasons:
+    dry: {months: [2, 3, 4]}     # verano
+    wet: {months: [9, 10, 11]}   # late rainy season
+  max_cloud: 40                  # scene-level cloud cover limit (%)
+  max_items: 25                  # least cloudy scenes kept per season
+  buffer_m: 300                  # composites cover the floor plus this margin
+  block_px: 512                  # processing block size (memory)
+  workers: 4                     # scenes read at the same time (v0.12.3); 1 = one by one. Not part of the cache key
+  min_valid_fraction: 0.6        # below this share of clear floor pixels, the year is marked low coverage
+  incomplete_seasons: flag       # (v0.12.12) a season/month not finished yet: flag (drawn as a diamond) or skip.
+                                 # Its cached composite is rebuilt automatically once the season is over.
+  # change_maps: [[m08, m09]]    # (v0.12.12) greenness change maps per year: GeoTIFFs for QGIS,
+  #                              # vegetation_change_valley.csv and a poster. Seasons must exist above.
+  # change_threshold: 0.1        # NDVI change counted as "browned" / "greened" in the CSV and poster
+  cache_dir: data/raw/vegetation
+  source_notes:                  # known problems at the data source, shown in the CSV, metadata and poster (v0.12.4)
+    - sensor: landsat
+      year: 2026
+      season: wet
+      note: "USGS: Landsat 8/9 Level-2 products for data after 11 Oct 2026 delayed (aerosol auxiliary data); new acquisitions briefly unavailable 20 Oct 2026. Season may have fewer scenes; rerun later."
+      source: "https://www.usgs.gov/centers/eros/2026-10-19-landsat-8-9-level-2-level-3-and-us-ard-product-delay"
+  # stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  # sensors:                     # optional overrides of sensor facts, e.g.
+  #   sentinel2: {clear_scl: [4, 5, 6]}
+
+execution:
+  reuse_cached_data: true        # composites with the same settings are not downloaded again
+
+render:
+  posters:
+    vegetation:
+      enabled: true
+      mark_years: [2014, 2018, 2024]   # ICF map years drawn as dotted lines
+      # colors: {sentinel2: "#2F6B3A", landsat: "#B5853B"}
+
+# ---- Monthly variant (v0.12.5): the poster switches to year-round curves when every season is one month,
+# and (v0.12.12) a green calendar (years x months, like the rain calendar) is drawn as well.
+# Use a separate run (its composites are cached under m01..m12, apart from dry/wet). Start with 2-3 years.
+# vegetation:
+#   series: [sentinel2]
+#   years: [2023, 2024]
+#   seasons: {m01: {months: [1]}, m02: {months: [2]}, m03: {months: [3]}, m04: {months: [4]},
+#             m05: {months: [5]}, m06: {months: [6]}, m07: {months: [7]}, m08: {months: [8]},
+#             m09: {months: [9]}, m10: {months: [10]}, m11: {months: [11]}, m12: {months: [12]}}
+#   change_maps: [[m08, m09]]     # August -> September: harvest, dry spell, standing water or clouds?
+
+# ---- Known events (v0.12.8), top level of the config: shaded on the vegetation and rainfall posters,
+# listed in their metadata. Every event needs a source. Check the dates against the source before publishing.
+# events:
+#   - {label: "Eta & Iota", start: "2020-11", end: "2020-11", kind: storm,
+#      source: "NHC Tropical Cyclone Reports: Eta (AL292020), Iota (AL312020)"}
+#   - {label: "El Niño", start: "2015", end: "2016", kind: climate, source: "NOAA CPC Oceanic Niño Index (ONI)"}
+#   - {label: "El Niño", start: "2023", end: "2024", kind: climate, source: "NOAA CPC Oceanic Niño Index (ONI)"}
+#   - {label: "Patuca III filled", start: "2019", end: "2020", kind: human, source: "ENEE / La Prensa"}

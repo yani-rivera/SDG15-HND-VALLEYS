@@ -1,0 +1,29 @@
+# Packing for Zenodo (scripts/pack_release.py). One config per Zenodo record; two examples:
+#   config/release_pack_composites_example.yaml   satellite composites (one record per sensor)
+#   config/release_pack_analysis_example.yaml     the analysis: runs, methodology, code
+# This file is the analysis example, kept under its old name.
+#
+# First see what each run holds:   python scripts/pack_release.py --list-runs
+# Then copy, put your run folders in, and check the plan before writing anything:
+#   python scripts/pack_release.py --config config/release_pack_JCAT_analysis.yaml --dry-run
+#   python scripts/pack_release.py --config config/release_pack_JCAT_analysis.yaml
+# A folder that does not exist stops the packing with its name.
+
+release:
+  name: SDG15-HND-VALLEYS_JCAT_analysis_v1   # parts: <name>_part01.zip, _part02.zip, ... + manifest
+  out_dir: release/JCAT_analysis_v1          # a new folder for each release
+  limit_mb: 50                               # per zip (1 MB = 1,000,000 bytes)
+  sources:                                   # folder or file, relative to the project root; 'as' = folder in the zips
+    - {path: output/JCAT_20261217T144809Z, as: full_run}
+    - {path: output/JCAT_series_20261215T230031Z, as: vegetation_monthly_sentinel2}
+    - {path: docs/SDG15-HND-VALLEYS_methodology_en.pdf, as: methodology}
+  include: ["*"]
+  exclude: ["*.gpkg-journal", ".DS_Store", "*.aux.xml", "*.tmp"]
+  # until ICF's terms are checked, leave its derived rasters out (the CSVs stay in):
+  # exclude: ["*.gpkg-journal", ".DS_Store", "*.aux.xml", "*.tmp", "land_use_20??.tif", "land_use_groups_20??.tif", "land_use_key_change_*.tif"]
+  oversize: alone                            # a file still over limit_mb after compression (e.g. the GeoPackage)
+                                             # gets a zip of its own instead of being left out
+  max_alone_mb: 2000
+  group_by_source: true                      # each source in its own parts
+  max_files: 100                             # Zenodo: files per record (parts + 2 manifests); stops if over
+  max_record_gb: 50                          # Zenodo: total size per record

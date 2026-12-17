@@ -1,0 +1,16 @@
+numpy
+scipy
+rasterio
+matplotlib
+contourpy
+PyYAML
+shapely
+pyogrio
+Pillow
+requests
+pyproj
+scikit-image
+pystac-client
+planetary-computer
+colorspacious
+cmcrameri

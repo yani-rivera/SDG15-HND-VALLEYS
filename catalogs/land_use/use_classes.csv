@@ -1,0 +1,17 @@
+﻿use_id,label_en,label_es
+PASTURE,Pasture,Pastos
+ANNUAL_CROPS,Annual crops,Cultivos anuales
+RICE,Rice,Arroz
+SUGARCANE,Sugarcane,Caña de azúcar
+PALM,Oil palm,Palma aceitera
+FRUIT_BANANA,Fruit and banana,Frutales y banano
+COFFEE,Coffee,Café
+FOREST,Forest,Bosque
+SHRUB,Shrub or secondary vegetation,Matorral o vegetación secundaria
+SAVANNA,Pine savanna,Sabana de pino
+WETLAND,Wetland,Humedal
+WATER,Water,Agua
+AQUACULTURE,Aquaculture and salt,Acuicultura y salineras
+SETTLEMENT,Settlements,Asentamientos
+BARE,Bare ground,Suelo desnudo
+SAND,Beach,Playa

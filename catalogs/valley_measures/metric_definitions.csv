@@ -1,0 +1,26 @@
+metric_code,unit,definition,reference_ids,method_status
+FLOOR_WIDTH_MEAN,m,Mean width of valley floor across documented transects,R07,proposed
+RELIEF,m,Maximum minus minimum elevation within defined analysis polygon,R10,proposed
+AXIS_LENGTH,km,Length along defined valley axis,R10,proposed
+FLOOR_AREA,km2,Selected cell count times projected cell area,,experimental_unvalidated
+FLOOR_PERIMETER,km,Raster polygon perimeter including holes,,experimental_unvalidated
+FLOOR_MAJOR_EXTENT,km,Long side of minimum rotated bounding rectangle,,experimental_unvalidated
+FLOOR_MINOR_EXTENT,km,Short side of minimum rotated bounding rectangle; not maximum transect width,,experimental_unvalidated
+FLOOR_EFFECTIVE_WIDTH,km,Area divided by major extent; not mean transect width,,experimental_unvalidated
+FLOOR_ELEV_MIN,m,Minimum selected cell elevation,,experimental_unvalidated
+FLOOR_ELEV_MAX,m,Maximum selected cell elevation,,experimental_unvalidated
+FLOOR_ELEV_MEAN,m,Mean selected cell elevation,,experimental_unvalidated
+FLOOR_ELEV_SD,m,Population standard deviation of selected elevations,,experimental_unvalidated
+FLOOR_SLOPE_MEAN,degree,Mean finite selected cell slope,,experimental_unvalidated
+FLOOR_SLOPE_MEDIAN,degree,Median finite selected cell slope,,experimental_unvalidated
+FLOOR_ELONGATION,1,Minor divided by major rectangle extent,,experimental_unvalidated
+FLOOR_COMPACTNESS,1,4 pi area divided by squared perimeter,,experimental_unvalidated
+FLOOR_ORIENTATION,degree,Major rectangle axis clockwise from grid north modulo 180,,experimental_unvalidated
+FLOOR_TRI,m,Mean RMS elevation difference to eight neighbors with complete neighborhoods,,experimental_unvalidated
+FLOOR_EXTERIOR_PERIMETER,km,"Sum of exterior polygon ring lengths, including disconnected parts",,experimental_unvalidated
+FLOOR_INTERIOR_PERIMETER,km,Sum of interior polygon ring lengths,,experimental_unvalidated
+FLOOR_HOLE_COUNT,1,Number of interior polygon rings,,experimental_unvalidated
+FLOOR_HOLE_AREA,km2,Area enclosed by interior rings excluding selected islands,,experimental_unvalidated
+FLOOR_PART_COUNT,1,Number of polygon parts after union,,experimental_unvalidated
+FLOOR_EXTERIOR_COMPACTNESS,1,4 pi hole-filled footprint area divided by squared exterior perimeter; multipart sensitive,,experimental_unvalidated
+FLOOR_HOLE_FRACTION,1,Unselected hole area divided by hole-filled footprint area,,experimental_unvalidated

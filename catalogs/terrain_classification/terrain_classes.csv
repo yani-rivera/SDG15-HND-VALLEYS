@@ -1,0 +1,19 @@
+class_id,dimension,code,label,status
+slope_class:flat,slope_class,flat,Flat,experimental
+slope_class:gentle,slope_class,gentle,Gentle,experimental
+slope_class:moderate,slope_class,moderate,Moderate,experimental
+slope_class:steep,slope_class,steep,Steep,experimental
+slope_class:unknown,slope_class,unknown,Unknown,experimental
+position_class:depression,position_class,depression,Local depression,experimental
+position_class:lower,position_class,lower,Lower,experimental
+position_class:intermediate,position_class,intermediate,Intermediate,experimental
+position_class:elevated,position_class,elevated,Elevated,experimental
+position_class:unknown,position_class,unknown,Unknown,experimental
+ruggedness_class:smooth,ruggedness_class,smooth,Low local relief,experimental
+ruggedness_class:moderate,ruggedness_class,moderate,Moderate local relief,experimental
+ruggedness_class:high,ruggedness_class,high,High local relief,experimental
+ruggedness_class:unknown,ruggedness_class,unknown,Unknown,experimental
+delineation_class:selected,delineation_class,selected,Mostly selected,experimental
+delineation_class:mixed,delineation_class,mixed,Mixed,experimental
+delineation_class:excluded,delineation_class,excluded,Mostly excluded,experimental
+delineation_class:unknown,delineation_class,unknown,Unknown,experimental

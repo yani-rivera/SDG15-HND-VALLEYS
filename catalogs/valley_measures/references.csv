@@ -1,0 +1,13 @@
+reference_id,citation,url,scope
+R01,ISO 19110:2016 — Feature cataloguing,https://www.iso.org/standard/57303.html,Catalogue design; public abstract
+R02,ISO 19112:2019 — Geographic identifiers,https://www.iso.org/standard/70742.html,Identifier design; public abstract
+R03,"INE Honduras — Directorio DEE 2024, table 2",https://ine.gob.hn/wp-content/uploads/2026/01/Publicacion-del-Directorio-DEE-Honduras-2024.pdf#page=19,Department codes
+R04,"g3n-data — Honduras ISO 3166-2, iso-codes 4.20.1",https://g3n-data.com/subdivisions/honduras/,Secondary ISO code snapshot; official confirmation pending
+R05,"FAO — Land Cover Classification System, landform attributes",https://www.fao.org/4/x0596e/x0596e02.htm,Morphology distinct from genesis
+R06,"Goudie (ed.) — Encyclopedia of Geomorphology, Cross profile, valley",https://courses.ess.washington.edu/ess-306/links/Goudie_Encyclopedia_of_Geomorphology.pdf#page=231,Cross-sectional forms and process ambiguity
+R07,"Zhao et al. (2019), A new algorithm for the automatic extraction of valley floor width",https://doi.org/10.1016/j.geomorph.2019.03.015,Width extraction
+R08,"Gallant and Dowling (2003), A multiresolution index of valley bottom flatness",https://doi.org/10.1029/2002WR001426,Valley bottom delineation
+R09,"Soil Science Society of America — Glossary, V",https://www.soils.org/publications/soils-glossary/browse/v,Valley and valley floor terminology
+R10,Geomorphometry and landform mapping: What is a landform?,https://www.sciencedirect.com/science/article/pii/S0169555X11001462,Scale and operational definitions
+R11,River Habitat Survey Manual — Section B,https://www.riverhabitatsurvey.org/RHSfiles/RHSmanual/SectionBValleyForm.html,Valley form assessment
+R12,"Project discussion, 2026-12-14",,Candidate inventory and exploratory taxonomy; not independent evidence

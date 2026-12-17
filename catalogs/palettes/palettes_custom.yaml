@@ -1,0 +1,334 @@
+# Custom palette library.
+# Edit by hand or with: python scripts/palettes_cli.py create ...
+# Names keep accents and Ñ (cañada and canada are different names).
+palettes:
+  arrecife:
+    colors:
+    - '#134953'
+    - '#1d6470'
+    - '#3a8c92'
+    - '#62a8a3'
+    - '#97c7bd'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Reef teal
+    kind: tanaka
+    light: '#effbf7'
+    shadow: '#061f26'
+  atardecer_tegus:
+    colors:
+    - '#463360'
+    - '#6b3e6e'
+    - '#a5536b'
+    - '#c97a62'
+    - '#e0a679'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Tegus sunset
+    kind: tanaka
+    light: '#fff3df'
+    shadow: '#181229'
+  azul_lempira:
+    colors:
+    - '#2e415a'
+    - '#3f5a7a'
+    - '#5e7c9c'
+    - '#7f9ab6'
+    - '#a7bccf'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Classic cool Tanaka
+    kind: tanaka
+    light: '#f2f6fa'
+    shadow: '#111a27'
+  bamako_valley:
+    check:
+      passed: false
+      warnings:
+      - Highlight lines too close to the brightest ground colour.
+    colors:
+    - '#255231'
+    - '#395f24'
+    - '#516f15'
+    - '#6b8005'
+    - '#8b8900'
+    - '#aa9916'
+    - '#cbb341'
+    - '#e7cd7a'
+    - '#ffe5ad'
+    created: '2026-12-06T10:46:09+00:00'
+    derived_from: crameri:bamako range=[0.25, 1.0] reverse=False n=9 (cmcrameri 2.0.2)
+    kind: tanaka
+    light: '#f7f3e6'
+    shadow: '#141a12'
+  batlow_cmy:
+    check:
+      passed: true
+      warnings: []
+    colors:
+    - '#fdafa7'
+    - '#f59f74'
+    - '#d69446'
+    - '#ad8c2d'
+    - '#828231'
+    - '#5b7745'
+    - '#3a6c57'
+    - '#1e5d62'
+    - '#134961'
+    created: '2026-12-05T06:58:43+00:00'
+    derived_from: crameri:batlow range=[0.15, 0.85] reverse=True n=9 (cmcrameri 2.0.2)
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#1a1a1a'
+  batlow_valley:
+    check:
+      passed: false
+      warnings:
+      - Highlight lines too close to the brightest ground colour.
+      - Shadow lines too close to the darkest ground colour.
+    colors:
+    - '#134961'
+    - '#1e5d62'
+    - '#3a6c57'
+    - '#5b7745'
+    - '#828231'
+    - '#ad8c2d'
+    - '#d69446'
+    - '#f59f74'
+    - '#fdafa7'
+    created: '2026-12-06T10:45:19+00:00'
+    derived_from: crameri:batlow range=[0.15, 0.85] reverse=False n=9 (cmcrameri 2.0.2)
+    kind: tanaka
+    light: '#f4f1e8'
+    shadow: '#1b2433'
+  burdeos_crema:
+    check:
+      passed: false
+      warnings:
+      - Highlight lines too close to the brightest ground colour.
+    colors:
+    - '#70284a'
+    - '#9c3f5d'
+    - '#c8586c'
+    - '#ee8a82'
+    - '#f5ba98'
+    - '#fbe6c5'
+    created: '2026-12-04T19:26:55+00:00'
+    description: Plum valleys warming to cream paper (CARTO BurgYl, reversed, 6 of 7)
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#200b15'
+  burdeos_rosa:
+    check:
+      passed: false
+      warnings:
+      - Highlight lines too close to the brightest ground colour.
+    colors:
+    - '#672044'
+    - '#8b3058'
+    - '#ad466c'
+    - '#e38191'
+    - '#f4a3a8'
+    - '#ffc6c4'
+    created: '2026-12-04T19:26:55+00:00'
+    description: Deep wine valleys to blush peaks (CARTO Burg, reversed, 6 of 7)
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#1f0a14'
+  coral_durazno:
+    check:
+      passed: false
+      warnings:
+      - Highlight lines too close to the brightest ground colour.
+    colors:
+    - '#b13f64'
+    - '#ca5268'
+    - '#dd686c'
+    - '#f19c7c'
+    - '#f5b78e'
+    - '#f6d2a9'
+    created: '2026-12-04T19:26:56+00:00'
+    description: Rose coral valleys to peach light (CARTO RedOr, reversed, 6 of 7)
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#2e0f1b'
+  crema_salvia:
+    check:
+      passed: true
+      warnings: []
+    colors:
+    - '#3f5a4f'
+    - '#5f7d6c'
+    - '#8b9c7e'
+    - '#b5ad86'
+    - '#cbb18b'
+    - '#d8b996'
+    created: '2026-12-04T18:55:32+00:00'
+    description: 'Cream paper: sage valleys, sand slopes, clay peaks'
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#33291f'
+  golfo_arena_pino:
+    author: Yanira A Rivera
+    check:
+      passed: false
+      warnings:
+      - 'Lightness goes up and down: the ramp can invent features.'
+      - Shadow lines too close to the darkest ground colour.
+    colors:
+    - '#1d2b4a'
+    - '#2f5f8c'
+    - '#4a92c4'
+    - '#5fb4dc'
+    - '#7cc8e4'
+    - '#7c7672'
+    - '#a99b7a'
+    - '#b0a477'
+    - '#b4ad73'
+    - '#b2b46e'
+    - '#aab769'
+    - '#a1b965'
+    - '#96b761'
+    - '#8bb35d'
+    - '#80af59'
+    - '#75aa55'
+    - '#6aa451'
+    - '#609d4e'
+    - '#56964a'
+    - '#4d8e47'
+    - '#448644'
+    - '#3c7e41'
+    - '#34763e'
+    - '#2d6e3b'
+    - '#266638'
+    - '#205e35'
+    created: '2026-12-06T16:08:18+00:00'
+    description: 'Gulf of Fonseca: 2025 sea, volcanic grey sand coast (sampled from a photo of playa negra), gold plains,
+      pine-green highlands'
+    kind: tanaka
+    light: '#f3ead6'
+    shadow: '#0b0f0c'
+  golfo_volcanico:
+    author: Yanira A Rivera
+    check:
+      passed: false
+      warnings:
+      - 'Lightness goes up and down: the ramp can invent features.'
+      - Highlight lines too close to the brightest ground colour.
+      - Shadow lines too close to the darkest ground colour.
+    colors:
+    - '#1d2b4a'
+    - '#2f5f8c'
+    - '#4a92c4'
+    - '#5fb4dc'
+    - '#7cc8e4'
+    - '#6e6862'
+    - '#746c62'
+    - '#7a7061'
+    - '#80745f'
+    - '#86795c'
+    - '#8c7d58'
+    - '#928254'
+    - '#988750'
+    - '#9e8c4c'
+    - '#a4914a'
+    - '#a99748'
+    - '#ac9e4c'
+    - '#aea552'
+    - '#b0ac5a'
+    - '#b2b263'
+    - '#b6b86d'
+    - '#bbbe79'
+    - '#c0c486'
+    - '#c6ca94'
+    - '#cbd0a1'
+    - '#d0d6ae'
+    created: '2026-12-06T16:01:05+00:00'
+    description: 'Gulf of Fonseca: 2025 sea, volcanic grey sand coast (sampled from a photo of playa negra), bronze and gold
+      plains, pale sage highlands'
+    kind: tanaka
+    light: '#f3ead6'
+    shadow: '#141008'
+  morado_crema:
+    check:
+      passed: true
+      warnings: []
+    colors:
+    - '#3f2f58'
+    - '#5a4477'
+    - '#7c6493'
+    - '#a089ab'
+    - '#c2afbe'
+    - '#d6c7b9'
+    created: '2026-12-04T18:55:32+00:00'
+    description: Dusk purple to cream paper
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#0d0815'
+  naranja_miel:
+    check:
+      passed: false
+      warnings:
+      - 'Small lightness span (27): weak in greyscale.'
+      - Highlight lines too close to the brightest ground colour.
+    colors:
+    - '#ee4d5a'
+    - '#f66356'
+    - '#f97b57'
+    - '#f3ad6a'
+    - '#efc47e'
+    - '#ecda9a'
+    created: '2026-12-04T19:26:56+00:00'
+    description: Sunset coral valleys to honey peaks (CARTO OrYel, reversed, 6 of 7)
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#3a1214'
+  papel_tinta:
+    colors:
+    - '#8c8c86'
+    - '#9e9d97'
+    - '#b0afa9'
+    - '#c0bfb9'
+    - '#cfcec8'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Paper and ink, closest to Tanaka's original look
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#33332f'
+  pinar_amanecer:
+    colors:
+    - '#304b3b'
+    - '#4f6f52'
+    - '#7d9471'
+    - '#a9ab84'
+    - '#cfc6a4'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Pine at dawn
+    kind: tanaka
+    light: '#fff6e0'
+    shadow: '#15221b'
+  teal_crema:
+    check:
+      passed: true
+      warnings: []
+    colors:
+    - '#1d4a52'
+    - '#2c666b'
+    - '#4a8580'
+    - '#78a399'
+    - '#a9bfa9'
+    - '#d3cfb4'
+    created: '2026-12-04T18:55:32+00:00'
+    description: Teal water to cream paper
+    kind: tanaka
+    light: '#ffffff'
+    shadow: '#08191c'
+  tierra_cafe:
+    colors:
+    - '#4a3427'
+    - '#5c4030'
+    - '#8a6448'
+    - '#a98460'
+    - '#c9ab86'
+    created: '2026-12-03T00:00:00+00:00'
+    description: Coffee earth
+    kind: tanaka
+    light: '#fbf0dd'
+    shadow: '#1a110b'

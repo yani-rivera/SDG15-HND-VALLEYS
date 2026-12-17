@@ -1,0 +1,29 @@
+# Packing the satellite composites for Zenodo (scripts/pack_release.py): one record per sensor.
+#
+# 1. See what the cache holds, per floor, sensor, seasonal/monthly, years and size, and get the floor code
+#    of the floor your composites were made for (the GeoPackage in your config's vegetation.composites_from):
+#      python scripts/index_composites.py --area JCAT --floor-of output/JCAT_20261215T191136Z/tanaka_JCAT.gpkg
+# 2. Copy this file to config/release_pack_JCAT_sentinel2.yaml and check the plan:
+#      python scripts/pack_release.py --config config/release_pack_JCAT_sentinel2.yaml --dry-run
+# 3. For Landsat: copy it again and change name, out_dir, sensor, years and the 'as' names.
+#
+# composites: chooses from data/raw/vegetation/<area>/composites_index.csv (rebuilt from the cache each time):
+# current copies only, each .tif with its .json (request and scene IDs), plus the chosen index rows
+# as composites_index.csv inside each folder of the release.
+
+release:
+  name: SDG15-HND-VALLEYS_JCAT_sentinel2_composites_v1
+  out_dir: release/JCAT_sentinel2_composites_v1
+  limit_mb: 50
+  sources:
+    - composites: {area: JCAT, sensor: sentinel2, kind: month, years: [2017, 2026],
+                   floor: output/JCAT_20261215T191136Z/tanaka_JCAT.gpkg}
+      as: sentinel2_monthly
+    - composites: {area: JCAT, sensor: sentinel2, kind: season, years: [2017, 2026],
+                   floor: output/JCAT_20261215T191136Z/tanaka_JCAT.gpkg}
+      as: sentinel2_seasonal
+  include: ["*"]
+  exclude: [".DS_Store", "*.aux.xml"]
+  group_by_source: true
+  max_files: 100
+  max_record_gb: 50

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or its outputs, please cite it as below."
+type: software
+title: "SDG15-HND-VALLEYS: an inventory of Honduran valleys, their type and use"
+abstract: >-
+  Pure-Python pipeline that delineates Honduran valley floors from the Copernicus DEM, describes their
+  type (shape and setting) and use (ICF land cover), and follows them through time with Sentinel-2 and
+  Landsat vegetation indicators and CHIRPS rainfall. Pilot: Juticalpa–Catacamas, Olancho.
+authors:
+  - given-names: "Yanira A"
+    family-names: "Rivera"
+    orcid: "https://orcid.org/0000-0003-3309-5256"
+version: "0.14.4"
+date-released: "2026-12-17"
+license: MIT
+keywords: [Honduras, valleys, valley floor, geomorphometry, land use, land cover, NDVI, Sentinel-2, Landsat, CHIRPS,
+           rainfall, Olancho, Juticalpa, Catacamas, SDG 15, open data, Python]
+# Add when available:
+# doi: "10.5281/zenodo.XXXXXXX"
+repository-code: "https://github.com/yani-rivera/SDG15-HND-VALLEYS"
